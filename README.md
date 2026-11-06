@@ -38,9 +38,11 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Database & deployments
 
 - Schema is managed as SQL migrations in [`supabase/migrations/`](supabase/migrations/) — see [`docs/database.md`](docs/database.md).
-- On every Vercel deployment the Build Command applies pending migrations automatically **before** the build:
-  `npx supabase link --project-ref $SUPABASE_PROJECT_ID && npx supabase db push && next build`.
-- Required Vercel environment variables: `SUPABASE_PROJECT_ID`, `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD` (build-time only).
+- **CI/CD:** DB migrations are applied automatically during the Vercel build — no GitHub Actions involved. The Vercel Build Command runs **before** `next build`:
+  `npx supabase link --project-ref $SUPABASE_PROJECT_ID && npx supabase db push --remote --yes && next build`.
+  The `--yes` flag is critical in CI: it auto-confirms the migration prompt, otherwise the non-interactive build would hang.
+- Required Vercel environment variables (Production): `SUPABASE_PROJECT_ID`, `SUPABASE_ACCESS_TOKEN` (Fine-Grained token for this project, no expiry), `SUPABASE_DB_PASSWORD` — build-time only.
+- [`supabase/config.toml`](supabase/config.toml) must stay compatible with the CLI used by `npx` in the build: the deprecated `[inbucket]` block is replaced with `[local_smtp]`.
 
 ## Documentation
 

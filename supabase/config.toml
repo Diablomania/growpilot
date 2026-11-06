@@ -47,3 +47,9 @@ enable_confirmations = false
 
 # Production-only settings (applied via `supabase link` + `supabase db push`).
 # Local dev settings above are ignored when pushing to a remote project.
+#
+# CI/CD: migrations run automatically during the Vercel build:
+#   npx supabase link --project-ref $SUPABASE_PROJECT_ID && npx supabase db push --remote --yes && next build
+# This file must stay compatible with the supabase-cli version resolved by
+# npx in that build. NOTE: the deprecated [inbucket] block was replaced with
+# [local_smtp] — do not reintroduce [inbucket] on newer CLI versions.

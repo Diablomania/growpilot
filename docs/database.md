@@ -41,29 +41,35 @@ erDiagram
 
 ### Production (automatic — Vercel Build Command)
 
-Migrations are applied automatically on every Vercel deployment, **before** the Next.js build. The Vercel Build Command is:
+Migrations are applied automatically on every Vercel deployment, **before** the Next.js build — no GitHub Actions involved. The exact Vercel Build Command (Project → Settings → General → Build & Output Settings):
 
 ```bash
-npx supabase link --project-ref $SUPABASE_PROJECT_ID && npx supabase db push && next build
+npx supabase link --project-ref $SUPABASE_PROJECT_ID && npx supabase db push --remote --yes && next build
 ```
+
+> **The `--yes` flag is critically important in CI:** without it `supabase db push` prompts for interactive confirmation before applying migrations. A non-interactive Vercel build would hang (and eventually time out) waiting for input. `--yes` auto-confirms the prompt, making the pipeline fully unattended.
 
 ```mermaid
 flowchart LR
     A[Push / deploy to Vercel] --> B["supabase link\n--project-ref"]
-    B --> C["supabase db push\n(applies pending migrations)"]
+    B --> C["supabase db push\n--remote --yes\n(applies pending migrations)"]
     C --> D[(Supabase prod)]
     D --> E["next build"]
 ```
 
-Required Vercel environment variables (Project → Settings → Environment Variables, build-time only — never used by the app itself):
+Required Vercel environment variables (Production scope, Project → Settings → Environment Variables; build-time only — never used by the app itself):
 
 | Variable | Description |
 | --- | --- |
 | `SUPABASE_PROJECT_ID` | Supabase project ref (from the project URL) |
-| `SUPABASE_ACCESS_TOKEN` | Supabase personal access token (dashboard → Account → Access Tokens) |
+| `SUPABASE_ACCESS_TOKEN` | Fine-Grained access token scoped to this specific project, **no expiry** (dashboard → Account → Access Tokens) |
 | `SUPABASE_DB_PASSWORD` | Database password of the Supabase project |
 
 The CLI tracks applied migrations in the service table `supabase_migrations.schema_migrations`, so repeated `db push` runs are idempotent — only new files in [`supabase/migrations/`](../supabase/migrations/) are applied.
+
+### supabase/config.toml compatibility
+
+[`supabase/config.toml`](../supabase/config.toml) must stay compatible with the `supabase-cli` version resolved by `npx` inside the Vercel build. The deprecated `[inbucket]` block has been replaced with `[local_smtp]` — do not reintroduce `[inbucket]`, or the build will fail on newer CLI versions.
 
 ### Local / manual
 

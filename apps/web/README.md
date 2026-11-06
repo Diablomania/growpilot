@@ -56,10 +56,22 @@ For local development use `.env.local` (not committed — see the root [`.gitign
 
 ## Deployment (Vercel)
 
-The Vercel Build Command applies pending DB migrations before building:
+**CI/CD:** DB migrations are applied automatically during the Vercel build — no GitHub Actions involved. The Vercel Build Command runs **before** `next build`:
 
 ```bash
-npx supabase link --project-ref $SUPABASE_PROJECT_ID && npx supabase db push && next build
+npx supabase link --project-ref $SUPABASE_PROJECT_ID && npx supabase db push --remote --yes && next build
 ```
+
+> The `--yes` flag is critically important in CI: `supabase db push` otherwise prompts for interactive confirmation, which would hang the non-interactive Vercel build.
+
+Required Vercel environment variables (Production scope, build-time only — never used by the app):
+
+| Variable | Description |
+| --- | --- |
+| `SUPABASE_PROJECT_ID` | Supabase project ref |
+| `SUPABASE_ACCESS_TOKEN` | Fine-Grained access token scoped to this project, no expiry |
+| `SUPABASE_DB_PASSWORD` | Database password (required by `supabase db push`) |
+
+[`supabase/config.toml`](../../supabase/config.toml) must stay compatible with the CLI resolved by `npx` in the build: the deprecated `[inbucket]` block is replaced with `[local_smtp]`.
 
 Details: [`docs/database.md`](../../docs/database.md).
