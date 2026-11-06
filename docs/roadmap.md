@@ -7,7 +7,7 @@
 - [x] Supabase: schema (users, devices, profiles, telemetry) + RLS — migrations in [`supabase/migrations/`](../supabase/migrations/), see [`docs/database.md`](database.md)
 - [x] Supabase: automated migration deployment — Vercel Build Command runs `supabase db push --remote --yes` before `next build`, no GitHub Actions (see [`docs/database.md`](database.md))
 - [x] Supabase: production deployment verified — migrations applied successfully on Vercel
-- [ ] API protocol (device ↔ server) — finalize [`docs/api.md`](api.md)
+- [x] API protocol (device ↔ server) — implemented in [`apps/web/src/app/api/`](../apps/web/src/app/api/), spec in [`docs/api.md`](api.md)
 - [ ] Hardware: initial schematics, BOM
 - [ ] Device simulator
 
