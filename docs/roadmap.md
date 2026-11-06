@@ -5,8 +5,7 @@
 - [x] Web project (Next.js 15)
 - [x] Monorepo structure
 - [x] Supabase: schema (users, devices, profiles, telemetry) + RLS — migrations in [`supabase/migrations/`](../supabase/migrations/), see [`docs/database.md`](database.md)
-- [ ] Supabase: apply migrations to the production project (`supabase link` + `npm run db:push`)
-- [ ] Supabase: automated migration deployment (GitHub Actions workflow with `supabase db push`)
+- [x] Supabase: automated migration deployment — Vercel Build Command runs `supabase db push` before `next build` (see [`docs/database.md`](database.md))
 - [ ] API protocol (device ↔ server) — finalize [`docs/api.md`](api.md)
 - [ ] Hardware: initial schematics, BOM
 - [ ] Device simulator

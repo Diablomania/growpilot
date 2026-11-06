@@ -35,9 +35,17 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Database & deployments
+
+- Schema is managed as SQL migrations in [`supabase/migrations/`](supabase/migrations/) — see [`docs/database.md`](docs/database.md).
+- On every Vercel deployment the Build Command applies pending migrations automatically **before** the build:
+  `npx supabase link --project-ref $SUPABASE_PROJECT_ID && npx supabase db push && next build`.
+- Required Vercel environment variables: `SUPABASE_PROJECT_ID`, `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD` (build-time only).
+
 ## Documentation
 
 - [Architecture](docs/architecture.md)
+- [Database](docs/database.md)
 - [API protocol: device ↔ server](docs/api.md)
 - [Roadmap](docs/roadmap.md)
 - [Testing](docs/testing.md)

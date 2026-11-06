@@ -39,6 +39,34 @@ erDiagram
 
 ## Applying migrations
 
+### Production (automatic — Vercel Build Command)
+
+Migrations are applied automatically on every Vercel deployment, **before** the Next.js build. The Vercel Build Command is:
+
+```bash
+npx supabase link --project-ref $SUPABASE_PROJECT_ID && npx supabase db push && next build
+```
+
+```mermaid
+flowchart LR
+    A[Push / deploy to Vercel] --> B["supabase link\n--project-ref"]
+    B --> C["supabase db push\n(applies pending migrations)"]
+    C --> D[(Supabase prod)]
+    D --> E["next build"]
+```
+
+Required Vercel environment variables (Project → Settings → Environment Variables, build-time only — never used by the app itself):
+
+| Variable | Description |
+| --- | --- |
+| `SUPABASE_PROJECT_ID` | Supabase project ref (from the project URL) |
+| `SUPABASE_ACCESS_TOKEN` | Supabase personal access token (dashboard → Account → Access Tokens) |
+| `SUPABASE_DB_PASSWORD` | Database password of the Supabase project |
+
+The CLI tracks applied migrations in the service table `supabase_migrations.schema_migrations`, so repeated `db push` runs are idempotent — only new files in [`supabase/migrations/`](../supabase/migrations/) are applied.
+
+### Local / manual
+
 ```bash
 # one-time setup
 supabase login
@@ -53,8 +81,6 @@ npm run db:status
 # regenerate TypeScript types after schema changes
 npm run db:types
 ```
-
-Automated deployment on push to `main` can be added as a GitHub Actions workflow running `supabase db push` with `SUPABASE_ACCESS_TOKEN` and `SUPABASE_DB_PASSWORD` secrets (see [architecture](architecture.md)).
 
 ## Scaling notes
 

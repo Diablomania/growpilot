@@ -8,7 +8,7 @@ Website and HTTP API for the GrowPilot system: greenhouse monitoring dashboard, 
 - [React](https://react.dev) 19
 - [TypeScript](https://www.typescriptlang.org)
 - [ESLint](https://eslint.org)
-- Supabase (PostgreSQL + Auth) — planned
+- [Supabase](https://supabase.com) (PostgreSQL + Auth) — schema in [`supabase/migrations/`](../../supabase/migrations/), see [`docs/database.md`](../../docs/database.md)
 
 ## Quick start
 
@@ -29,8 +29,14 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Production build |
 | `npm start` | Serve the production build |
 | `npm run lint` | ESLint |
+| `npm run db:push` | Apply pending Supabase migrations to the linked project |
+| `npm run db:migration` | Create a new migration file |
+| `npm run db:status` | List applied/pending migrations |
+| `npm run db:types` | Regenerate TypeScript types from the DB schema |
 
 ## Environment variables
+
+Application runtime (see [`.env.example`](.env.example)):
 
 | Variable | Description |
 | --- | --- |
@@ -38,4 +44,22 @@ Open [http://localhost:3000](http://localhost:3000).
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key (public, protected by RLS) |
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase service-role key (server only, never expose to the client) |
 
+Vercel deployment — automatic DB migrations during the Build Command (build-time only, never used by the app):
+
+| Variable | Description |
+| --- | --- |
+| `SUPABASE_PROJECT_ID` | Supabase project ref |
+| `SUPABASE_ACCESS_TOKEN` | Supabase personal access token |
+| `SUPABASE_DB_PASSWORD` | Database password (required by `supabase db push`) |
+
 For local development use `.env.local` (not committed — see the root [`.gitignore`](../../.gitignore)).
+
+## Deployment (Vercel)
+
+The Vercel Build Command applies pending DB migrations before building:
+
+```bash
+npx supabase link --project-ref $SUPABASE_PROJECT_ID && npx supabase db push && next build
+```
+
+Details: [`docs/database.md`](../../docs/database.md).

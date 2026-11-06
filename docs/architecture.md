@@ -36,3 +36,5 @@ sequenceDiagram
 - **Device Authentication** — unique API key per device (hash stored in the database).
 - **Telemetry** — `telemetry` table indexed by `(device_id, ts)`; partitioned monthly if necessary.
 - **Hosting** — Vercel (Next.js), CI/CD via GitHub Actions (see [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)).
+- **DB migrations** — applied automatically on every Vercel deployment: the Build Command runs `npx supabase link --project-ref $SUPABASE_PROJECT_ID && npx supabase db push` before `next build`. Required Vercel env vars: `SUPABASE_PROJECT_ID`, `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`. Details: [`docs/database.md`](database.md).
+- **Schema source of truth** — SQL migrations in [`supabase/migrations/`](../supabase/migrations/); never edit the production database manually.
