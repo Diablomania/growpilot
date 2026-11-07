@@ -8,7 +8,8 @@
 - [x] Supabase: automated migration deployment — Vercel Build Command runs `supabase db push --remote --yes` before `next build`, no GitHub Actions (see [`docs/database.md`](database.md))
 - [x] Supabase: production deployment verified — migrations applied successfully on Vercel
 - [x] API protocol (device ↔ server) — implemented in [`apps/web/src/app/api/`](../apps/web/src/app/api/), spec in [`docs/api.md`](api.md)
-- [ ] Hardware: initial schematics, BOM
+- [x] Hardware: initial schematics, BOM — KiCad project in [`hardware/schematics/`](../hardware/schematics/), BOM in [`hardware/bom/`](../hardware/bom/) (JLCPCB-ready)
+- [ ] Hardware: PCB layout (from schematic, JLCPCB fabrication outputs)
 - [ ] Device simulator
 
 ## Phase 1 — MVP

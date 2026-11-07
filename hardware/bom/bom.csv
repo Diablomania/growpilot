@@ -1,0 +1,54 @@
+Qty,Reference,Value,Package,Description,Manufacturer Part,LCSC,Notes
+1,U1,ESP32-WROOM-32E,RF_Module,ESP32 Wi-Fi+BLE module with PCB antenna,ESP32-WROOM-32E,C701341,MCU module; 4MB flash
+1,U2,AMS1117-3.3,SOT-223-3,3.3V 1A LDO regulator,AMS1117-3.3,C6186,3V3 rail for ESP32/sensors
+1,U3,TLP290-4,SOP-16,Quad optocoupler phototransistor output,TLP290-4(OPTO-4),C161843,Isolates ESP32 GPIOs from power stage
+1,U4,DS18B20,TO-92-3,Digital temperature sensor 1-Wire,DS18B20,C128382,Air temp reference sensor
+1,C1,470uF/16V,SMD Elect. 6.3x7.9,Bulk capacitor +5V rail,16SVPK470M,B0861?,5V input buffer
+1,C2,100nF,0603,Bypass capacitor +5V,CL10B104KB8NNNC,C14663,
+2,C3,C4,22uF/16V 100nF,0805/0603,LDO output / 3V3 bypass capacitors,GRM21BR61C106KE15L / CL10B104KB8NNNC,C45124 / C14663,C3=22uF 0805 X5R; C4=100nF
+1,C5,1uF,0603,EN pin debounce capacitor,CL10B105KB8NNNC,C15849,Reset timing
+4,D3-D6,SS34,SMA,Schottky diode 40V/3A flyback,SS34,C22452,Flyback protection for inductive loads
+2,D7-D8,1N4148W,SOD-123,Flyback diode for relay coils,1N4148W,C81598,
+1,D1,SS34,SMA,Reverse-polarity protection on +5V input,SS34,C22452,
+1,D2,LED 0603,LED 0603,Status LED on GPIO2 (blue),KT-0603R,C2286,1k series resistor R3
+1,J1,USB_C_Receptacle,USB-C 16P,USB-C power input (5V only),TYPE-C-31-M-12,C165948,Alternative power input
+1,J2,Terminal 2P 5.00mm,Terminal 2P,Relay 1 contacts (NO/COM),MKDS-1,5/ 2,C8250,Dry contacts
+1,J3,Terminal 2P 5.00mm,Terminal 2P,Relay 2 contacts (NO/COM),MKDS-1,5/ 2,C8250,Dry contacts
+1,J4,Terminal 2P 5.00mm,Terminal 2P,Ground return terminals,MKDS-1,5/ 2,C8250,
+2,J5,Terminal 4P 5.00mm,Terminal 4P,MOSFET outputs CH1-CH4 (LOAD+/LOAD- pairs),MKDS-1,5/ 4,C8270,Pump/fan/light DC loads
+1,J6,Terminal 4P 5.00mm,Terminal 4P,5V power input + GND,MKDS-1,5/ 4,C8270,Main power input
+1,J7,Pin header 1x04 2.54mm,Pin 1x04,I2C sensor port (SHT40 + BH1750 modules),PB-C-04-P-S-BN,C124378,3V3/GND/SDA/SCL
+1,J8,Pin header 1x03 2.54mm,Pin 1x03,Soil moisture sensor port (analog),PB-C-03-P-S-BN,C49257,3V3/GND/AOUT (GPIO34)
+1,J9,Pin header 1x03 2.54mm,Pin 1x03,Water level / CO2 sensor port (analog),PB-C-03-P-S-BN,C49257,3V3/GND/AOUT (GPIO35)
+1,J11,Pin header 1x04 2.54mm,Pin 1x04,UART programming header,PB-C-04-P-S-BN,C124378,3V3/GND/TX/RX (GPIO1/GPIO3)
+2,K1 K2,SRD-05VDC-SL-C,Relay THT,SPDT relay 5V coil 10A contacts,SRD-05VDC-SL-C,C286663,Pump/fan main-capable dry contacts
+4,Q1-Q4,IRLZ44N,TO-220-3,N-MOSFET logic-level 47A 55mOhm,IRLZ44NPBF,C158315,Low-side switch channels CH1-CH4
+,---,,,,,,,,,
+,Reserved,,,,,,,,,,Q5-Q8 optional 2N7002 SOT-23 (opto LED driver variants) not used in Rev 1.0 — passive drive from GPIO via R7-R10
+,,,,,,,,,,,
+2,R4 R5,4.7k,0603,I2C bus pull-up resistors (SDA/SCL),RC0603FR-074K7L,C23162,To 3V3
+1,R6,4.7k,0603,1-Wire bus pull-up resistor (DS18B20 DQ on GPIO4),RC0603FR-074K7L,C23162,
+2,R7 R8,330R,0603,Opto LED series resistors ch1/ch2,RC0603FR-07330RL,C10357,2 more per channel if using single TLP290-4 (see Rev note)
+2,R9 R10,330R,0603,Opto LED series resistors ch3/ch4,RC0603FR-07330RL,C10357,GPIO -> opto anode
+4,R11-R14,10k,0603,MOSFET gate pull-down resistors (keep off at boot),RC0603FR-0710KL,C98213,Safety: loads off during ESP32 boot/flash
+1,R1,10k,0603,EN pin pull-up,RC0603FR-0710KL,C98213,
+1,R2,10k,0603,IO0 pull-up (BOOT button),RC0603FR-0710KL,C98213,
+1,R3,1k,0603,Status LED series resistor,RC0603FR-071KL,C90673,
+,,,,,,,,,,,
+,External sensors,,,,,,,,,,
+1,-,SHT40 module,Breakout,I2C temp+humidity sensor module (-40..85°C ±0.2°C),SHT40,BLG Sensor,Breakout to J7; alternative SHT31
+1,-,BH1750 module,Breakout,I2C ambient light sensor 1-65535 lux,BH1750 (GY-302),-,Breakout to J7
+1,-,Capacitive soil moisture v1.2,Breakout,Analog soil moisture sensor 3.3-5.5V,Capacitive Soil Moisture v1.2,-,To J8 (analog)
+1,-,MH-Z19B or similar,Breakout,NDIR CO2 sensor 0-10000ppm (UART/Analog/PWM),MH-Z19B,-,Optional; PWM/analog to J9 or UART GPIO16/17
+1,-,Water level float switch,Breakout,Analog/digital water level sensor,Water Level Sensor,-,To J9
+,,,,,,,,,,,
+,External actuators,,,,,,,,,,
+1,-,12V/5V water pump,DC brushless,Submersible pump 3-5W 12V (DC via CH1 MOSFET),12V DC pump,-,DC load on J5 CH1 (NO mains)
+1,-,12V fan 80mm,DC,Exhaust/circulation fan 12V DC (CH2),12V DC fan,-,DC load on J5 CH2
+1,-,12V LED grow light strip,DC strip,Phytolamp LED strip 12V 2-5A (CH3),12V LED strip,-,DC load on J5 CH3
+1,-,Mains devices,-,Optional: humidifier / heater via relay K1/K2 dry contacts,-,-,External mains wiring — NOT on this PCB
+1,-,5V PSU 2A+,-,5V DC power supply for board (USB charger or DC-DC from 12V rail),5V 2A PSU,-,To J6 or J1
+,,,,,,,,,,,
+1,-,PCB 2-layer 100x80mm,-,JLCPCB FR4 1.6mm 1oz HASL(-LF) green,-,-,Gerber export from KiCad
+1,-,Heatsink TO-220,-,Optional heatsink if any channel > 2A continuous,-,-,-,
+1,-,M3 standoffs x4,-,Enclosure mounting,M3 standoff kit,-,-,

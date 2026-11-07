@@ -1,0 +1,24 @@
+Qty,Reference,Value,Package,Description,LCSC,Notes
+1,U1,ESP32 DevKitC 38-pin,DevKit,ESP32 NodeMCU CH340: onboard AMS1117 3.3V/5V LDO, USB, EN/BOOT buttons,C829965,Core module — replaces bare ESP32-WROOM + regulator + caps + buttons
+4,U2-U5,PC817,DIP-4,Optocoupler 1-ch phototransistor 80V/50mA,C66557,Opto-isolation GPIO -> MOSFET gate (4 channels)
+1,U6,DS18B20,TO-92-3,Digital temperature sensor 1-Wire air temp,C128382,VDD->3V3, DQ->ONEWIRE (IO4), GND
+4,Q1-Q4,IRLZ44N,TO-220-3,N-MOSFET logic-level 47A/55mOhd low-side switch,C158315,Gate via PC817 emitter output + 10k pull-down
+2,Q5-Q6,BC337,TO-92-3,NPN 45V/800mA relay coil driver,-,Base via 1k from GPIO, emitter -> GND, collector -> relay coil-
+2,K1-K2,SRD-05VDC-SL-C,THT Relay,SPDT relay 5V coil 10A dry contacts,C286663,Contacts -> J4/J5 terminals (external 220V wiring)
+2,R4-R5,4.7k,Axial 1/4W,I2C pull-ups SDA(IO21)/SCL(IO22) to 3V3,C23162,Carbon film 10.16mm pitch
+1,R6,4.7k,Axial 1/4W,One-Wire pull-up IO4,C23162,
+4,R7-R10,330R,Axial 1/4W,PC817 LED series resistors from GPIO,C10357,3V3 -> R -> PC817 anode; cathode -> GPIO
+4,R11-R14,10k,Axial 1/4W,IRLZ44N gate pull-downs — loads off at boot,C98213,Gate -> GND
+2,R15-R16,1k,Axial 1/4W,BC337 base series resistors IO25/IO26,C90673,
+4,D1-D4,1N5819,DO-41,Schottky 40V/1A flyback on inductive loads CH1-CH4,C160055,Across load (drain -> +5V)
+2,D5-D6,1N4007,DO-41,Flyback diodes on relay coils K1/K2,C160941,Katode->+5V, anode->coil- (collector)
+1,J1,Screw terminal 2P 5.00mm,THT,5V power input from external PSU,C8250,-> VIN/5V + GND of DevKit
+2,J2-J3,Screw terminal 4P 5.00mm,THT,CH1-CH4 load outputs (+5V/LOAD pairs),C8270,+5V rail -> LOAD -> DRAIN (low-side)
+2,J4-J5,Screw terminal 2P 5.00mm,THT,Relay dry contacts NO/COM,C8250,External 220V wiring ONLY — no mains on perfboard
+1,J6,Pin header 1x04 2.54mm,THT,I2C sensor port: 3V3/GND/SDA/SCL (SHT40+BH1750),C124378,
+2,J7-J8,Pin header 1x03 2.54mm,THT,Analog sensor ports IO34 (soil) / IO35 (water/CO2),C49257,
+1,-,Perfboard 10x15cm+,-,Perfboard with pads, 2.54mm grid,-,Hand-wiring prototype
+1,-,+5V PSU 2A+,-,External 5V power supply (or 12V->5V buck),-,To J1 -> VIN
+~40,-,Wire 22AWG + solder,-,Hookup wire for point-to-point wiring,-,Tinned copper recommended
+1,-,IC sockets DIP-4 x4+DIP-8,-,Optional sockets for PC817 (easier replacement),-,
+1,-,Hex standoff M3 x4,-,Mounting,-,-,
